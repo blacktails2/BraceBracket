@@ -1,146 +1,133 @@
 // スコアボードのカスタムスタイル
-@import "fonts";
+// 位置・サイズは public/kakuto-bi_Overlaysample.ai に合わせている
 
-@mixin score {
-  position: absolute;
-  margin: 0;
-  color: var(--score-color);
-  text-align: center;
+// 欧文は Chakra Petch、和文は Zen Kaku Gothic New で混植する
+// 行の高さを固定しているので、和文だけの名前でも欧文のベースラインに揃う
+$mixed: "Chakra Petch", "Zen Kaku Gothic New", sans-serif;
+
+// 欧文 Medium / 和文 Medium
+@mixin mixedMedium {
+  font-family: $mixed;
+  font-weight: 500;
 }
 
-// 試合ステータス（Winners Semis, Best of 3など）の設定
+// 欧文 SemiBold / 和文 Bold（600指定で和文は700が選ばれる）
+@mixin mixedSemiBold {
+  font-family: $mixed;
+  font-weight: 600;
+}
+
+// 試合ステータス（中央の枠: 198x46 に2行）
 @mixin status {
-  @include blackWeight;
+  @include mixedSemiBold;
 
   position: absolute;
-  top: 96px;
-  width: 410px;
+  left: 861px;
+  width: 198px;
+  height: 19px;
   margin: 0;
-  font-size: 19px;
-  font-style: italic;
+  font-size: 17px;
+  line-height: 19px;
   color: var(--status-color);
   text-align: center;
-  letter-spacing: 1px;
+  white-space: nowrap;
 }
 
 .custom {
   // 文字色の設定
-  --score-color: var(--white);
-  --player-color: var(--white);
-  --status-color: var(--dark-gray);
+  --score-color: #fff;
+  --player-color: #fff;
+  --team-color: #c2bfbc;
+  --status-color: #fff;
 
-  // スコアの位置指定
+  // スコア（枠: 45x45）
   .score {
-    @include score;
-    @include blackWeight;
+    @include mixedSemiBold;
 
-    top: 44px;
-    width: 75px;
-    font-size: 54px;
+    position: absolute;
+    top: 1px;
+    width: 45.3px;
+    height: 45px;
+    margin: 0;
+    font-size: 36px;
+    line-height: 45px;
+    color: var(--score-color);
+    text-align: center;
 
     &.p1 {
-      left: 365px;
+      left: 706.7px;
     }
 
     &.p2 {
-      right: 365px;
+      right: 706.7px;
     }
   }
 
+  // チーム名・プレイヤー名（枠: スコアを除いた 449x45）
+  // 1Pは「チーム 名前 | スコア」、2Pは「スコア | 名前 チーム」と、名前をスコア側に寄せる
   .player {
     position: absolute;
-    top: 59px;
-    width: 410px;
-    height: 50px;
-    margin: 0 0 0 10px;
-    text-align: center;
+    top: 0.5px;
+    box-sizing: border-box;
+    width: 449.5px;
+    height: 45px;
+    margin: 0;
+    white-space: nowrap;
 
-    span {
-      margin-left: 10px;
+    // Transition の中の、チーム名と名前を囲む要素
+    > div > div {
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+    }
 
-      &:first-child {
-        margin-left: 0;
+    &.p1 {
+      left: 257.2px;
+      padding-right: 24px;
+
+      > div > div {
+        justify-content: flex-end;
       }
     }
 
-    &.p1 {
-      left: 460px;
-    }
-
     &.p2 {
-      right: 460px;
+      right: 257.4px;
+      padding-left: 21px;
+
+      > div > div {
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+      }
     }
 
     .team {
-      @include mediumWeight;
+      @include mixedMedium;
 
-      font-size: 25px;
-      line-height: 25px;
-      color: var(--player-color);
-      text-align: center;
-      letter-spacing: 1px;
+      position: relative;
+      top: -1.5px;
+      font-size: 20px;
+      line-height: 45px;
+      color: var(--team-color);
     }
 
     .name {
-      @include blackWeight;
+      @include mixedSemiBold;
 
-      font-size: 25px;
-      line-height: 25px;
+      font-size: 24px;
+      line-height: 45px;
       color: var(--player-color);
-      text-align: center;
-      letter-spacing: 1px;
     }
   }
 
-  // 試合ステータスの位置設定
   .round {
     @include status;
 
-    left: 465px;
+    top: 4.8px;
   }
 
   .matchType {
     @include status;
 
-    right: 465px;
-  }
-
-  .cameraRight,
-  .cameraLeft {
-    color: var(--bb-white);
-  }
-
-  .tournamentNameBox {
-    position: absolute;
-    top: 48px;
-    left: 870px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 180px;
-    height: 50px;
-  }
-
-  .tournamentName {
-    @include mediumWeight;
-
-    font-size: 17px;
-    line-height: 19px;
-    color: var(--player-color);
-    text-align: center;
-    letter-spacing: 2px;
-    white-space: pre;
-  }
-
-  // 大会ロゴの設定
-  .logobox {
-    position: absolute;
-    top: 25px;
-    left: 850px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 220px;
-    height: 120px;
+    top: 23.8px;
   }
 }

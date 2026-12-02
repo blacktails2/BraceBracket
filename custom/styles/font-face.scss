@@ -1,8 +1,29 @@
 // 大会ごとに追加するフォントの定義
 // フォントファイルは public/custom/fonts/ に置き、_fonts.scss のフォント設定から参照する
-//
-// 例:
-// @font-face {
-//   font-family: "Clash Display Bold";
-//   src: url("/custom/fonts/ClashDisplay-Bold.woff2");
-// }
+
+// 欧文: Chakra Petch
+@font-face {
+  font-family: "Chakra Petch";
+  font-weight: 500;
+  src: url("/custom/fonts/ChakraPetch-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Chakra Petch";
+  font-weight: 600;
+  src: url("/custom/fonts/ChakraPetch-SemiBold.ttf") format("truetype");
+}
+
+// 和文: Zen Kaku Gothic New
+// Chakra Petch に含まれない文字（かな・漢字など）はこちらで表示される
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 500;
+  src: url("/custom/fonts/ZenKakuGothicNew-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 700;
+  src: url("/custom/fonts/ZenKakuGothicNew-Bold.ttf") format("truetype");
+}
