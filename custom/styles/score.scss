@@ -1,62 +1,51 @@
 // スコアボードのカスタムスタイル
+// 位置・サイズは public/togetoff_bb_scoreboard_claude.ai に合わせている
+// 各要素は line-height を枠の高さに揃えて、枠の中で文字の縦位置が合うようにしている
 @import "fonts";
-
-@mixin score {
-  position: absolute;
-  margin: 0;
-  color: var(--score-color);
-  text-align: center;
-}
-
-// 試合ステータス（Winners Semis, Best of 3など）の設定
-@mixin status {
-  @include blackWeight;
-
-  position: absolute;
-  top: 96px;
-  width: 410px;
-  margin: 0;
-  font-size: 19px;
-  font-style: italic;
-  color: var(--status-color);
-  text-align: center;
-  letter-spacing: 1px;
-}
 
 .custom {
   // 文字色の設定
   --score-color: var(--white);
   --player-color: var(--white);
-  --status-color: var(--dark-gray);
+  --status-color: var(--white);
 
-  // スコアの位置指定
+  // スコアの位置指定（枠: 45x45）
   .score {
-    @include score;
     @include blackWeight;
 
-    top: 44px;
-    width: 75px;
-    font-size: 54px;
+    position: absolute;
+    top: 19px;
+    width: 45px;
+    height: 45px;
+    margin: 0;
+    font-size: 34px;
+    line-height: 45px;
+    color: var(--score-color);
+    text-align: center;
+    letter-spacing: 0.025em;
 
     &.p1 {
-      left: 365px;
+      left: 335px;
     }
 
     &.p2 {
-      right: 365px;
+      right: 335px;
     }
   }
 
+  // チーム名・プレイヤー名の位置指定（枠: 560x45）
   .player {
     position: absolute;
-    top: 59px;
-    width: 410px;
-    height: 50px;
-    margin: 0 0 0 10px;
+    top: 19px;
+    width: 560px;
+    height: 45px;
+    margin: 0;
+    line-height: 45px;
     text-align: center;
+    white-space: nowrap;
 
     span {
-      margin-left: 10px;
+      margin-left: 0.25em;
 
       &:first-child {
         margin-left: 0;
@@ -64,83 +53,45 @@
     }
 
     &.p1 {
-      left: 460px;
+      left: 390px;
     }
 
     &.p2 {
-      right: 460px;
+      right: 390px;
     }
 
     .team {
       @include mediumWeight;
 
-      font-size: 25px;
-      line-height: 25px;
+      font-size: 34px;
       color: var(--player-color);
-      text-align: center;
-      letter-spacing: 1px;
+      letter-spacing: 0.025em;
     }
 
     .name {
       @include blackWeight;
 
-      font-size: 25px;
-      line-height: 25px;
+      font-size: 34px;
       color: var(--player-color);
-      text-align: center;
-      letter-spacing: 1px;
+      letter-spacing: 0.025em;
     }
   }
 
-  // 試合ステータスの位置設定
+  // 試合ステータス（Round – Best of 5）の位置指定（枠: 515x30）
   .round {
-    @include status;
+    @include blackWeight;
 
-    left: 465px;
-  }
-
-  .matchType {
-    @include status;
-
-    right: 465px;
-  }
-
-  .cameraRight,
-  .cameraLeft {
-    color: var(--bb-white);
-  }
-
-  .tournamentNameBox {
     position: absolute;
-    top: 48px;
-    left: 870px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 180px;
-    height: 50px;
-  }
-
-  .tournamentName {
-    @include mediumWeight;
-
-    font-size: 17px;
-    line-height: 19px;
-    color: var(--player-color);
+    top: 75px;
+    left: 702.5px;
+    width: 515px;
+    height: 30px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 30px;
+    color: var(--status-color);
     text-align: center;
-    letter-spacing: 2px;
-    white-space: pre;
-  }
-
-  // 大会ロゴの設定
-  .logobox {
-    position: absolute;
-    top: 25px;
-    left: 850px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 220px;
-    height: 120px;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
   }
 }
